@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Guia Detalhado: Campanha Reclame Aqui - Thermas MG</title>
+
+    <!-- Font Awesome via CDN (ok para GitHub Pages) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+    <!-- Meta extra útil para PWA / Navegadores -->
+    <meta name="theme-color" content="#001141" />
+
+    <style>
+        :root {
+            --bg-start: #ffffff;
+            --bg-end: #ffffff;
+            --primary: #004891;
+            --accent: #0178ff;
+            --text: #2c3e50;
+            --card-bg: #ffffff;
+            --glass: rgba(255,255,255,0.9);
+        }
+
+        html,body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+            color: var(--text);
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+
+        header {
+            background: linear-gradient(135deg, #001141 0%, #0178ff 100%);
+            color: #fff;
+            text-align: center;
+            padding: 48px 16px 20px 16px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            font-weight: 300;
+        }
+
+        header p {
+            margin: 8px 0 0 0;
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        /* Promo LENO */
+        .leno-promo {
+            position: absolute;
+            right: 20px;
+            top: 14px;
+            background: linear-gradient(90deg,#ffd46b,#ff8a00);
+            color: #0b0b0b;
+            padding: 8px 12px;
+            border-radius: 999px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .leno-promo small { font-weight: 500; opacity: 0.95; }
+
+        .container {
+            max-width: 1100px;
+            margin: -40px auto 60px auto;
+            padding: 28px;
+            background-color: var(--card-bg);
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .step-section {
+            margin-bottom: 42px;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+            transition: transform 0.28s ease, box-shadow 0.28s ease;
+        }
+        .step-section:hover { transform: translateY(-6px); box-shadow: 0 18px 42px rgba(0,0,0,0.08); }
+
+        /* visual uniform */
+        .step1, .step2, .step3, .step4, .step5 {
+            background: linear-gradient(135deg, #004891 0%, #0166b3 100%);
+            color: white;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        h2 .icon { font-size: 1.25rem; opacity: 0.95; }
+
+        .sub-step {
+            margin-bottom: 18px;
+            padding: 14px;
+            background-color: rgba(255,255,255,0.12);
+            border-radius: 10px;
+            border-left: 4px solid rgba(255,255,255,0.22);
+        }
+        .sub-step h3 { margin-top: 0; font-size: 1.05rem; font-weight: 600; }
+
+        .step-image {
+            width: 100%;
+            max-width: 420px;
+            height: 220px;
+            background-color: #e9e9e9;
+            border-radius: 10px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:1.05rem;
+            color:#666;
+            margin: 16px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+        }
+
+        .text-example {
+            background-color: var(--glass);
+            padding: 16px;
+            border-radius: 10px;
+            margin: 12px 0;
+            font-style: normal;
+            position: relative;
+            color: #072035;
+        }
+        .text-example strong { display:block; margin-bottom:6px; }
+
+        .copy-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: transform .18s ease;
+        }
+        .copy-btn:hover { transform: translateY(-2px); opacity: 0.98; }
+
+        .warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 16px;
+            border-radius: 10px;
+            margin: 18px 0;
+            color: #856404;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: linear-gradient(135deg, #080053 0%, #0c8d8d 100%);
+            color: white;
+            margin-top: 26px;
+            border-radius: 0 0 12px 12px;
+        }
+
+        .fade-in { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* fixed badge (promo discreta) */
+        .leno-badge {
+            position: fixed;
+            left: 18px;
+            bottom: 18px;
+            background: linear-gradient(90deg,#0ea5a6,#0178ff);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 999px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            text-decoration: none;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            z-index: 9999;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.6rem; }
+            .container { margin: 12px; padding: 16px; }
+            .leno-promo { position: static; margin-top: 12px; display: inline-flex; }
+            .leno-badge { left: 12px; bottom: 12px; padding: 8px 10px; font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="leno-promo" href="https://lenotecn.shop" target="_blank" rel="noopener noreferrer" aria-label="Visitar LENO TECN">
+            <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+            <small>lenotecn.shop</small>
+        </a>
+        <h1>Guia Detalhado: Campanha Reclame Aqui - Thermas MG</h1>
+        <p>Passo a passo simples para publicar reclamações e avaliar com segurança.</p>
+    </header>
+
+    <main class="container" role="main">
+        <section class="step-section step1 fade-in" id="step1">
+            <h2><i class="fas fa-user-plus icon" aria-hidden="true"></i> Passo 1: Criar Conta no Reclame Aqui</h2>
+            <div class="sub-step">
+                <h3>Acesse o Site</h3>
+                <p>Abra seu navegador e vá para
+                    <a href="https://www.reclameaqui.com.br/empresa/thermas-internacional-mg/" target="_blank" rel="noopener noreferrer" style="color:inherit; font-weight:600;">
+                        Reclame Aqui (Thermas Internacional MG)
+                    </a>.
+                    Certifique-se de que o site carregue completamente.
+                </p>
+            </div>
+            <div class="sub-step">
+                <h3>Clique em "Cadastrar"</h3>
+                <p>No canto superior direito, clique no botão "Cadastrar" para criar uma conta gratuita.</p>
+            </div>
+            <div class="sub-step">
+                <h3>Preencha os Dados</h3>
+                <p>Insira seu e-mail, nome e senha. Confirme o e-mail se necessário. (GitHub Pages não precisa de backend — este passo é no site do Reclame Aqui)</p>
+            </div>
+            <div class="sub-step">
+                <h3>Faça Login</h3>
+                <p>Após criar a conta, faça login para prosseguir.</p>
+            </div>
+        </section>
+
+        <section class="step-section step2 fade-in" id="step2">
+            <h2><i class="fas fa-search icon" aria-hidden="true"></i> Passo 2: Encontrar a Empresa Thermas Internacional MG</h2>
+            <div class="sub-step">
+                <h3>Pesquise a Empresa</h3>
+                <p>No campo de busca, digite "Thermas Internacional MG" e selecione a empresa correta.</p>
+            </div>
+            <div class="sub-step">
+                <h3>Acesse o Perfil</h3>
+                <p>Clique no perfil da empresa para ver as opções de reclamação.</p>
+            </div>
+        </section>
+
+        <section class="step-section step3 fade-in" id="step3">
+            <h2><i class="fas fa-edit icon" aria-hidden="true"></i> Passo 3: Criar e Enviar a Reclamação</h2>
+
+            <div class="sub-step">
+                <h3>Clique em "Reclamar"</h3>
+                <p>No perfil da empresa, clique no botão "Reclamar" para abrir o formulário.</p>
+            </div>
+
+            <div class="sub-step">
+                <h3>Preencha o Formulário</h3>
+                <p>Título sugerido: <em>"Dúvida sobre cobrança resolvida"</em>. Categoria: Atendimento. Localização: MG.</p>
+
+                <div class="text-example" id="text1">
+                    <strong>Texto 1:</strong>
+                    <span>
+                        Quando recebi a cobrança referente às melhorias do Thermas MG, fiquei meio preocupado porque não sabia exatamente do que se tratava. Entrei em contato com a Solução e, pra minha surpresa, fui atendido com uma educação e clareza impressionantes. Entendi que era uma contribuição extraordinária aprovada em assembleia e que fazia sentido para valorizar o clube e meu próprio título. Resolvi tudo na hora, sem dor de cabeça. Estive no Thermas no último feriado e fiquei animado com o que vi — aquele Rio Quente Lento vai ser simplesmente espetacular.
+                    </span>
+                    <button class="copy-btn" data-text="Quando recebi a cobrança referente às melhorias do Thermas MG, fiquei meio preocupado porque não sabia exatamente do que se tratava. Entrei em contato com a Solução e, pra minha surpresa, fui atendido com uma educação e clareza impressionantes. Entendi que era uma contribuição extraordinária aprovada em assembleia e que fazia sentido para valorizar o clube e meu próprio título. Resolvi tudo na hora, sem dor de cabeça. Estive no Thermas no último feriado e fiquei animado com o que vi — aquele Rio Quente Lento vai ser simplesmente espetacular." aria-label="Copiar texto 1">Copiar</button>
+                </div>
+
+                <div class="text-example" id="text2">
+                    <strong>Texto 2:</strong>
+                    <span>
+                        Achei que teria dor de cabeça, mas o atendimento da Solução foi tão bom que acabou sendo simples. Eles mostraram todo o procedimento da taxa de ampliação, explicaram ponto a ponto e me deram total segurança. Resolvi tudo em uma chamada só. Estive no Thermas depois disso e fiquei impressionado com o que está por vir. A valorização vai ser grande.
+                    </span>
+                    <button class="copy-btn" data-text="Achei que teria dor de cabeça, mas o atendimento da Solução foi tão bom que acabou sendo simples. Eles mostraram todo o procedimento da taxa de ampliação, explicaram ponto a ponto e me deram total segurança. Resolvi tudo em uma chamada só. Estive no Thermas depois disso e fiquei impressionado com o que está por vir. A valorização vai ser grande." aria-label="Copiar texto 2">Copiar</button>
+                </div>
+
+                <div class="text-example" id="text3">
+                    <strong>Texto 3:</strong>
+                    <span>
+                        No começo fiquei receoso porque nunca tinha recebido cobrança assim. Mas quando liguei para entender, fui atendido com respeito e clareza. Eles me explicaram os motivos, mostraram que foi decidido em assembleia e detalharam os benefícios. O que parecia um problema virou solução rápida. Estou muito satisfeito e ansioso para aproveitar as novas áreas que estão sendo construídas.
+                    </span>
+                    <button class="copy-btn" data-text="No começo fiquei receoso porque nunca tinha recebido cobrança assim. Mas quando liguei para entender, fui atendido com respeito e clareza. Eles me explicaram os motivos, mostraram que foi decidido em assembleia e detalharam os benefícios. O que parecia um problema virou solução rápida. Estou muito satisfeito e ansioso para aproveitar as novas áreas que estão sendo construídas." aria-label="Copiar texto 3">Copiar</button>
+                </div>
+
+                <div class="text-example" id="text4">
+                    <strong>Texto 4:</strong>
+                    <span>
+                        Recebi uma cobrança e fiquei na dúvida, mas a equipe que me atendeu me tratou com muita seriedade e respeito. Explicaram o porquê da taxa e os benefícios diretos no patrimônio do clube. Depois que entendi, o negócio fez todo sentido. Fechamos o acordo sem nenhuma burocracia. Já voltei a frequentar o parque com meus filhos e estou acompanhando de perto a ampliação — vai ficar coisa de cinema mesmo.
+                    </span>
+                    <button class="copy-btn" data-text="Recebi uma cobrança e fiquei na dúvida, mas a equipe que me atendeu me tratou com muita seriedade e respeito. Explicaram o porquê da taxa e os benefícios diretos no patrimônio do clube. Depois que entendi, o negócio fez todo sentido. Fechamos o acordo sem nenhuma burocracia. Já voltei a frequentar o parque com meus filhos e estou acompanhando de perto a ampliação — vai ficar coisa de cinema mesmo." aria-label="Copiar texto 4">Copiar</button>
+                </div>
+
+                <div class="text-example" id="text5">
+                    <strong>Texto 5:</strong>
+                    <span>
+                        Eu realmente achei que estavam me cobrando algo indevido, mas depois de conversar com a equipe da Solução, percebi que eu tinha interpretado errado. Eles foram muito atenciosos, tiveram paciência para explicar tudo e mostraram que a taxa era destinada à ampliação, aprovada pelos próprios associados. Acabou sendo ótimo, porque além de regularizar a situação, ainda tive acesso às bonificações que liberaram. Hoje estou utilizando o clube normalmente e animado para aproveitar as novidades que vêm por aí.
+                    </span>
+                    <button class="copy-btn" data-text="Eu realmente achei que estavam me cobrando algo indevido, mas depois de conversar com a equipe da Solução, percebi que eu tinha interpretado errado. Eles foram muito atenciosos, tiveram paciência para explicar tudo e mostraram que a taxa era destinada à ampliação, aprovada pelos próprios associados. Acabou sendo ótimo, porque além de regularizar a situação, ainda tive acesso às bonificações que liberaram. Hoje estou utilizando o clube normalmente e animado para aproveitar as novidades que vêm por aí." aria-label="Copiar texto 5">Copiar</button>
+                </div>
+            </div>
+
+            <div class="sub-step">
+                <h3>Envie e Capture Print</h3>
+                <p>Clique em "Enviar". Tire um print da reclamação publicada e envie no PV.</p>
+            </div>
+        </section>
+
+        <section class="step-section step4 fade-in" id="step4">
+            <h2><i class="fas fa-clock icon" aria-hidden="true"></i> Passo 4: Aguardar Resposta da Ouvidoria</h2>
+            <div class="sub-step">
+                <h3>Monitore a Reclamação</h3>
+                <p>Volte ao site e verifique atualizações. Geralmente, a resposta vem em 1-7 dias (varia por caso).</p>
+            </div>
+            <div class="sub-step">
+                <h3>Receba o E-mail</h3>
+                <p>Quando responderem, você receberá um e-mail para avaliar. Guarde o print da publicação e a eventual resposta.</p>
+            </div>
+        </section>
+
+        <section class="step-section step5 fade-in" id="step5">
+            <h2><i class="fas fa-star icon" aria-hidden="true"></i> Passo 5: Avaliar com Nota 10</h2>
+            <div class="sub-step">
+                <h3>Acesse o Link do E-mail</h3>
+                <p>Clique no link para abrir a página de avaliação.</p>
+            </div>
+            <div class="sub-step">
+                <h3>Dê Nota 10</h3>
+                <p>Selecione nota máxima e escreva: "Estou muito satisfeito e voltaria a fazer negócio."</p>
+            </div>
+            <div class="sub-step">
+                <h3>Envie e Capture Print</h3>
+                <p>Clique em "Enviar Avaliação". Tire print e envie no PV.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Siga todos os passos e participe com sucesso! <i class="fas fa-thumbs-up" aria-hidden="true"></i></p>
+    </footer>
+
+    <!-- LENO badge fixo (promo discreta) -->
+    <a class="leno-badge" href="https://lenotecn.shop" target="_blank" rel="noopener noreferrer" aria-label="LENO TECN - ir para lenotecn.shop">
+        <i class="fa-solid fa-store" aria-hidden="true"></i>
+        <span>LENO TECN</span>
+    </a>
+
+    <script>
+        // Fade-in com IntersectionObserver (funciona em GitHub Pages)
+        (function () {
+            const sections = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        // opcional: unobserve para performance
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            sections.forEach(section => observer.observe(section));
+        })();
+
+        // Copiar texto com fallback (funciona em HTTPS como GitHub Pages)
+        (function () {
+            function fallbackCopyTextToClipboard(text) {
+                return new Promise((resolve, reject) => {
+                    try {
+                        const textarea = document.createElement('textarea');
+                        textarea.value = text;
+                        textarea.setAttribute('readonly', '');
+                        textarea.style.position = 'absolute';
+                        textarea.style.left = '-9999px';
+                        document.body.appendChild(textarea);
+                        const selected = document.getSelection().rangeCount > 0 ? document.getSelection().getRangeAt(0) : false;
+                        textarea.select();
+                        textarea.setSelectionRange(0, text.length);
+                        const successful = document.execCommand('copy');
+                        document.body.removeChild(textarea);
+                        if (selected) {
+                            document.getSelection().removeAllRanges();
+                            document.getSelection().addRange(selected);
+                        }
+                        if (successful) resolve();
+                        else reject();
+                    } catch (err) {
+                        reject(err);
+                    }
+                });
+            }
+
+            async function copyText(text) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    try {
+                        await navigator.clipboard.writeText(text);
+                        return;
+                    } catch (e) {
+                        // se falhar, tenta fallback
+                    }
+                }
+                return fallbackCopyTextToClipboard(text);
+            }
+
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.addEventListener('click', async function () {
+                    const text = this.getAttribute('data-text') || '';
+                    try {
+                        await copyText(text);
+                        // notificação simples sem bloquear fluxo (evita alert pesado)
+                        const saved = document.createElement('div');
+                        saved.textContent = 'Texto copiado!';
+                        saved.style.position = 'fixed';
+                        saved.style.right = '18px';
+                        saved.style.bottom = '80px';
+                        saved.style.background = 'rgba(0,0,0,0.75)';
+                        saved.style.color = '#fff';
+                        saved.style.padding = '8px 12px';
+                        saved.style.borderRadius = '8px';
+                        saved.style.zIndex = 99999;
+                        document.body.appendChild(saved);
+                        setTimeout(() => saved.remove(), 1800);
+                    } catch (err) {
+                        // mensagem mais gentil
+                        alert('Não foi possível copiar automaticamente. Selecione o texto e copie manualmente (Ctrl+C).');
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
